@@ -63,6 +63,10 @@ import './../node_modules/codemirror/lib/codemirror.css';
 import './../node_modules/codemirror/addon/hint/show-hint.css';
 
 import * as CodeMirror from 'codemirror';
+
+// Shared sample-browser shell (header + sidebar Home + sidebar scrollbar): must be the LAST stylesheet,
+// after App.js (which imports website-theme.css) and every other CSS import above.
+import './styles/brs-shell.css';
 window['CodeMirror'] = CodeMirror;
 
 ReactDOM.render(

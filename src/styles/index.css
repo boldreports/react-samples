@@ -196,7 +196,7 @@ body {
 .ej-main-parent-content {
   position: absolute;
   left: 0;
-  top: 62px;
+  top: 64px;
   bottom: 0;
   right: 0;
   transition: left 400ms ease;
@@ -213,7 +213,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   background-color: var(--neutral-50);
-  padding: 22px 0px 0px 28px;
+  padding: 0;
 }
 
 .mobile-overlay {
@@ -238,10 +238,6 @@ body {
 
 .mobile-overlay.e-hidden {
   display: none;
-}
-
-ej-header {
-  display: block;
 }
 
 ej-sidebar {
@@ -291,10 +287,17 @@ ej-sidebar {
   position: fixed;
 }
 
+/* Keep the page itself from scrolling or bouncing on the report designer, as in the other frameworks,
+   so a trackpad swipe over the designer can't move the header or leave blank space around it. */
+html:has(.ej-preview-content) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 .ej-preview-content {
   position: absolute;
   left: 0;
-  top: 62px;
+  top: 64px;
   bottom: 0;
   right: 0;
 }

@@ -2,6 +2,7 @@
   "customNames": [
     "app",
     "barcode",
+    "brs",
     "northwind",
     "rdlcData",
     "paystub",
@@ -24,7 +25,7 @@
     "text": "Start Building Pixel-Perfect Reporting Today",
     "features" : [
       "Native RDL & RDLC Compatibility",
-      "Intuitive drag-and-drop widgets",
+      "Intuitive Drag-and-Drop Widgets",
       "Modern Web-Based Reporting"
     ],
     "freeTrialUrl": "https://www.boldreports.com/register/reports?evaluation=v2"
