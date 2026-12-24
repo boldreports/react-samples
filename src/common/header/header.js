@@ -1,6 +1,33 @@
 import React, { Component } from 'react';
 import data from './../../samples.json';
+import brandLogo from './../../assets/brand/bold-reports-logo-color.svg';
 const otherPlatforms = data.otherPlatforms;
+const FRAMEWORK_PREFIX = { '': 'aspnet-core/', blazor: 'blazor/', angular: 'angular/#/', react: 'react/#/', javascript: 'javascript/#/' };
+
+function getHref(slug) {
+    const isLocal = !window.location.hostname.includes('boldreports.com');
+    return isLocal ? (slug === '' ? '/' : `/${slug}.html`) : (slug === '' ? '/home/' : `/home/${slug}.html`);
+}
+
+function computeFrameworkHref(slug, loc = window.location) {
+    const hosted = (loc.hostname || '').includes('boldreports.com') ||
+        /^\/(aspnet-core|blazor|angular|react|javascript)(\/|$)/i.test(loc.pathname || '');
+    const source = (loc.hash || '').replace(/^#\/?/, '') + ' ' + (loc.pathname || '') + (loc.search || '');
+    const m = source.match(/(report-viewer|report-designer|report-writer)(\/[^?#\s]*)?(\?[^#\s]*)?/);
+    if (!hosted || !m) {
+        return getHref(slug);
+    }
+    const path = (m[1] + (m[2] || '')).replace(/\/+$/, '') + '/';
+    const query = m[3] || '';
+    if (path.indexOf('report-writer') === 0 && ['angular', 'react', 'javascript'].indexOf(slug) !== -1) {
+        return getHref(slug);
+    }
+    // JavaScript serves its report designer as a separate page, not a #/ route.
+    if (slug === 'javascript' && path.indexOf('report-designer') === 0) {
+        return '/javascript/' + path + query;
+    }
+    return '/' + FRAMEWORK_PREFIX[slug] + path + query;
+}
 
 function loadTrackingScript() {
     var script = document.createElement('script');
@@ -66,11 +93,16 @@ class Header extends Component {
     }
     componentDidMount() {
         document.addEventListener("mousedown", this.handleClickOutside);
+        window.addEventListener("hashchange", this.handleRouteChange);
         loadTrackingScript();
     }
     componentWillUnmount() {
         document.removeEventListener("mousedown", this.handleClickOutside);
+        window.removeEventListener("hashchange", this.handleRouteChange);
     }
+    handleRouteChange = () => {
+        this.forceUpdate();
+    };
     handleClickOutside = (event) => {
         if (
             this.dropdownContainer.current &&
@@ -85,49 +117,49 @@ class Header extends Component {
         const showFrameworkTabs = this.props.isViewer || this.props.isPreview || this.props.isDesigner;
         const isDesignerHeader = this.props.isDesigner || (!this.props.isViewer && !this.props.isPreview);
         return (
-            <ej-header>
-                <div className={`ej-sb-header ${isDesignerHeader ? 'designer-header' : ''}`}>
-                    <div className="ej-sb-left-side">
+            <header className={`brs-header${isDesignerHeader ? ' designer-header' : ''}`}>
+                <div className="brs-header-inner">
+                    <div className="brs-header-left">
                         {this.props.isViewer ?
-                            <div className="ej-sb-hamburger-icon ej-sb-icons" onClick={this.humbergerClick}></div> : ''}
-                        <a href="/" className="ej-sb-logo-link">
-                            <img src="https://cdn.boldreports.com/website/images/logo/bold-reports-logo.svg" alt="Bold Reports" className="ej-sb-logo" />
+                            <button className="brs-hamburger" type="button" aria-label="Toggle sample list" onClick={this.humbergerClick}>
+                                <span className="brs-hamburger-bars" aria-hidden="true"></span>
+                            </button> : ''}
+                        <a className="brs-logo" href="https://www.boldreports.com/" target="_blank" rel="noopener" aria-label="Bold Reports home">
+                            <img src={brandLogo} alt="Bold Reports by Syncfusion" />
                         </a>
                         {showFrameworkTabs ?
-                            <React.Fragment>
-                                <div className="ej-sb-header-divider"></div>
-                                <h1 className='framework'>Frameworks</h1>
-                                <div className={`ej-sb-framework-tabs`} ref={this.dropdownContainer}>
+                            <nav className="brs-nav" aria-label="Framework selector">
+                                <h1 className="brs-nav-label">Frameworks</h1>
+                                <div className="brs-nav-list" ref={this.dropdownContainer}>
                                     {Object.keys(otherPlatforms).map((name, index) => {
                                         const platformSlug = name === 'JavaScript' ? 'javascript'
                                             : name === 'ASP.NET Core' ? ''
                                             : name.toLowerCase();
-                                        const isLocal = !window.location.hostname.includes('boldreports.com');
-                                        const href = isLocal ? (platformSlug === '' ? '/' : `/${platformSlug}.html`) : (platformSlug === '' ? '/home/' : `/home/${platformSlug}.html`);
+                                        const href = computeFrameworkHref(platformSlug);
                                         const isActive = name === data.platform;
                                         return (
                                             <a
                                                 key={index}
-                                                href={href}
-                                                className={`ej-sb-framework-tab ${isActive ? 'active' : ''}`}
-                                                onClick={isActive ? (e) => e.preventDefault() : undefined}
+                                                href={isActive ? undefined : href}
+                                                className={`brs-nav-link${isActive ? ' is-active' : ''}`}
+                                                aria-current={isActive ? 'page' : undefined}
                                             >
                                                 {name}
                                             </a>
                                         );
                                     })}
                                 </div>
-                            </React.Fragment> :
+                            </nav> :
                             ''}
                     </div>
-                    <div className="ej-sb-right-side">
+                    <div className="brs-actions">
                         {/* We hided this element as per management instruction  */}
-                        {/* <a className="ej-sb-button nav-link bold-schedule-demo" href="https://www.boldreports.com/schedule-free-demo" target="_blank">Schedule Free Demo</a> */}
-                        <a className="ej-sb-button nav-link product-detail" href={this.props.isViewer || this.props.isPreview ? 'https://www.boldreports.com/embedded-reporting/react-report-viewer' : 'https://www.boldreports.com/embedded-reporting/react-report-designer'} target="_blank">Product Details</a>
-                        <a className="ej-sb-button nav-link try-it-free" href={data.banner.freeTrialUrl} target="_blank">Try it Free</a>
+                        {/* <a className="brs-btn brs-btn-outline" href="https://www.boldreports.com/schedule-free-demo" target="_blank" rel="noopener">Schedule Free Demo</a> */}
+                        <a className="brs-btn brs-btn-outline" href="https://www.boldreports.com/pricing/" target="_blank" rel="noopener">Pricing</a>
+                        <a className="brs-btn brs-btn-primary" href={data.banner.freeTrialUrl} target="_blank" rel="noopener">Try it Free</a>
                     </div>
                 </div>
-            </ej-header>
+            </header>
         );
     }
 }

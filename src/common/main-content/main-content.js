@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import { Header } from './../header/header';
 import Sidebar from './../sidebar/sidebar';
-import { Link } from 'react-router-dom';
 import data from './../../samples.json';
 import Prism from 'prismjs';
 import { Globals } from '../../globals';
@@ -43,8 +42,8 @@ class MainContentSample extends Component {
     currentIndex = nextOrPrev === 'next' ? (currentIndex === samples.length - 1 ? 0 : ++currentIndex) : nextOrPrev === 'previous' ? (currentIndex === 0 ? samples.length - 1 : --currentIndex) : 0;
     return samples[currentIndex];
   }
-  newWindow = () => {
-    window.open(window.location.href + `preview/`, "_blank", "noreferrer");
+  previewUrl() {
+    return window.location.href + `preview/`;
   }
   setReportsHeight() {
     var style = document.getElementById('reports-style');
@@ -82,7 +81,7 @@ class MainContentSample extends Component {
   }
 
   updateTab() {
-    let sourceTab = document.querySelector('.ej-nav-item.source-tab');
+    let sourceTab = document.querySelector('.brs-tab.source-tab');
     let descTab = document.querySelector('.ej-nav-item.desc-tab');
     if (window.matchMedia('(max-width:850px)').matches) {
       $('#parentTab li:first-child a').tab = 'show';
@@ -118,9 +117,6 @@ class MainContentSample extends Component {
         sourceTabchildTabContainer.getElementsByClassName('js-content')[0].innerHTML = sourceData;
     })
   }
-  dontGoToLink(e) {
-    e.preventDefault();
-  }
   render() {
     const componentName = this.props.report.sampleName.replace(/\s/g, '');
     const title = this.props.report.sampleName + ' | React Report Viewer';
@@ -137,36 +133,36 @@ class MainContentSample extends Component {
             <div>
               <ej-maincontent>
                 <div className="ej-main-body-content">
-                  <h1 className="ej-title">{this.props.report.sampleName} {this.props.report.category && <span className="ej-category-badge">{this.props.report.category}</span>}</h1>
-                  <p className="ej-meta-description">{this.props.report.metaData.description}</p>
-                  <div id="parentTabContainer">
-                    <ul className="nav ej-nav-header" id="parentTab" role="tablist">
-                      <li className="ej-nav-item" onClick={this.DemoToggle}>
-                        <Link to={'#demo'} data-bs-toggle="tab" role="tab" aria-selected="true" onClick={this.dontGoToLink} className={`${this.state.isDemoActive ? 'active' : ''}`}>
-                          <span className="ej-sb-icons ej-demo-icon"></span><span>Demo</span>
-                        </Link >
-                      </li>
-                      <li className="ej-nav-item source-tab" onClick={() => { this.SourceActive(); this.getSource(); }} >
-                        <Link to={'#source'} data-bs-toggle="tab" role="tab" aria-selected="false" onClick={this.dontGoToLink} className={`${this.state.isSourceActive ? 'active' : ''}`}>
-                          <span className="ej-sb-icons ej-source-icon"></span><span>Source Code</span>
-                        </Link>
-                      </li>
-                      {/*<li className="ej-nav-item desc-tab" onClick={this.DescActive}>
-                        <Link to={'#description'} data-bs-toggle="tab" role="tab" aria-selected="false" onClick={this.dontGoToLink} className={`${this.state.isDescActive ? 'active' : ''}`} >
-                          <span className="ej-sb-icons ej-description-icon"></span><span>Description</span>
-                        </Link>
-    </li>*/}
-                      <li className="ej-nav ej-nav-item ej-sb-icons">
-                        <div className="new-tab-btn-container">
-                          <div className="ej-nav-prev ej-nav-sub-item" title="Previous Sample" onClick={this.navigateNextOrPrev.bind(this, this.props.report.sampleName, "previous")} tabIndex="0" ></div>
-                          <div className="ej-nav-next ej-nav-sub-item" title="Next Sample" tabIndex="0" onClick={this.navigateNextOrPrev.bind(this, this.props.report.sampleName, "next")}></div>
-                        </div>
-                        <div className="vertical-divider"></div>
-                        <div className="new-tab ej-nav-sub-item" onClick={this.newWindow} title="Open in New Window" tabIndex="0">
-                          <div className="ej-nav-new"></div>
-                        </div>
-                      </li>
-                    </ul>
+                  <div className="brs-sample-head">
+                    <h1 className="brs-sample-title">{this.props.report.sampleName}</h1>
+                    <p className="brs-sample-desc">{this.props.report.metaData.description}</p>
+                  </div>
+                  <div className="brs-sample-tabbar">
+                    <div className="brs-tabs" id="parentTab" role="tablist">
+                      <button type="button" className={`brs-tab${this.state.isDemoActive ? ' is-active' : ''}`} role="tab" aria-selected={this.state.isDemoActive} onClick={this.DemoToggle}>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4.5M11.5 11V6"/></svg>
+                        <span>Demo</span>
+                      </button>
+                      <button type="button" className={`brs-tab source-tab${this.state.isSourceActive ? ' is-active' : ''}`} role="tab" aria-selected={this.state.isSourceActive} onClick={() => { this.SourceActive(); this.getSource(); }}>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>
+                        <span>Source Code</span>
+                      </button>
+                    </div>
+                    <div className="brs-sample-nav">
+                      <div className="brs-sample-nav-group">
+                        <button type="button" className="brs-icon-btn" aria-label="Previous sample" title="Previous Sample" onClick={this.navigateNextOrPrev.bind(this, this.props.report.sampleName, "previous")}>
+                          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+                        </button>
+                        <button type="button" className="brs-icon-btn" aria-label="Next sample" title="Next Sample" onClick={this.navigateNextOrPrev.bind(this, this.props.report.sampleName, "next")}>
+                          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+                        </button>
+                      </div>
+                      <a className="brs-icon-btn brs-icon-btn-solo" href={this.previewUrl()} target="_blank" rel="noopener noreferrer" aria-label="Open sample in new tab" title="Open in New Window">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3h3.5v3.5M13 3 7.5 8.5M12.5 9v3.5a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1H7"/></svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div className="brs-sample-panel">
                     <div className="tab-content ej-tab-content" id="parentTabContent">
                       <div className={`tab-pane ej-tab-pane ${this.state.isDemoActive ? "active" : ""}`} id="demo" role="tabpanel" >
                         <ej-sample>
@@ -197,6 +193,7 @@ class MainContentSample extends Component {
                 </div>
               </ej-maincontent>
             </div>
+            <div className="brs-sample-rest">
             {/* Description section */}
             <div>
               <div className={`tab-pane ej-tab-pane ${this.state.isDescActive ? "active" : ""}`} id="ej-description" role="tabpanel">
@@ -226,6 +223,8 @@ class MainContentSample extends Component {
                 </a>
               </div>
             </div>
+            </div>
+            <div className="ej-footer-host">
             {/* Footer section */}
             <div className="ej-lp-footer">
               <div className="ej-lp-footer-links">
@@ -252,6 +251,7 @@ class MainContentSample extends Component {
               </a>
               </div>
               <div className="ej-lp-footer-copyright">Copyright © 2001 - {data.copyrightYear} Syncfusion Inc.</div>
+            </div>
             </div>
           </div>
         </div>

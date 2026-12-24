@@ -20,6 +20,8 @@ import '@boldreports/javascript-reporting-controls/Scripts/v2.0/localization/l10
 import '@boldreports/javascript-reporting-controls/Scripts/v2.0/localization/l10n/ej.localetexts.he-IL.min.js';
 import '@boldreports/javascript-reporting-controls/Scripts/v2.0/localization/l10n/ej.localetexts.ru-RU.min.js';
 import { MainContentSample, MainContentPreview } from './common/main-content/main-content';
+// Bold Reports website theme: must stay after the component imports so it overrides their chrome styles.
+import './styles/website-theme.css';
 const samples = data.samples;
 
 class App extends React.Component {

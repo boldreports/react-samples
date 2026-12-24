@@ -17,10 +17,11 @@ class Sidebar extends Component {
     }
     render() {
         return (
-            <ej-Sidebar className="ej-custom-sidebar">
+            <ej-Sidebar class="ej-custom-sidebar brs-sidebar-scroll">
                 <div className="ej-sidebar-content">
-                    <button type="button" className="ej-sb-home ej-sb-icons" onClick={this.onHomeClick} aria-label="Home">
-                        <span className="ej-sb-home-text">Home</span>
+                    <button type="button" className="brs-home" onClick={this.onHomeClick} aria-label="Home">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 1 7.1l.9 1.1 1.1-.9V14.5h4V10.5h2v4h4V7.3l1.1.9.9-1.1L8 1.2Z"/></svg>
+                        <span>Home</span>
                     </button>
                     <div className="ej-sb-toc">
                         {samples.map((sample, index) => (

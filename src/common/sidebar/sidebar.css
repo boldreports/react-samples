@@ -1,42 +1,7 @@
 .ej-sidebar-content {
   min-height: 100vh;
-  padding: 16px 10px 16px 0px;
+  padding: 12px 8px 16px 8px;
   box-sizing: border-box;
-}
-
-.ej-sidebar-content .ej-sb-home {
-  height: 46px;
-  width: calc(100% - 12px);
-  margin: 10px 10px 10px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 12px;
-  background-color: var(--neutral-50);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.ej-sidebar-content .ej-sb-home::before {
-  content: '\e915';
-  font-size: 20px;
-  opacity: 0.9;
-  color: var(--neutral-700);
-}
-
-.ej-sidebar-content .ej-sb-home .ej-sb-home-text {
-  font-family: "Inter", sans-serif;
-  font-size: 16px;
-  opacity: 0.9;
-  font-weight: 700;
-  color: var(--neutral-700);
-}
-
-.ej-sidebar-content .ej-sb-home:hover,
-.ej-sidebar-content .ej-sb-home:focus-visible {
-  background: var(--neutral-100);
 }
 
 .ej-sidebar-content .ej-sb-toc {

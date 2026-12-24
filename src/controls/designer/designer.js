@@ -229,6 +229,7 @@ class Designer extends Component {
           <BoldReportDesignerComponent
             id="designer"
             serviceUrl={Globals.DesignerServiceURL}
+            aiAssistSettings={{ enable: true }}
             create={this.controlCreate}
             ajaxBeforeLoad={this.onAjaxBeforeLoad}
             toolbarRendering={DESIGNER_TOOLBAR_RENDERING}
